@@ -1,0 +1,19 @@
+{
+ "voice_cfg": {
+  "voice": "am_michael",
+  "speed": 1.2,
+  "gap": 0.3,
+  "last_gap": 0.55
+ },
+ "end_card": {
+  "title1": "PEPPER",
+  "title2": "& CARROT",
+  "sub1": "EPISODE 6 · THE POTION CONTEST",
+  "sub2": "TO BE CONTINUED · PART 2"
+ },
+ "credit_lines": [
+  "Redrawn from scratch as an AI-art recap",
+  "Story from \"Pepper&Carrot\" ep. 6 by David Revoy, CC BY 4.0",
+  "peppercarrot.com · all art here generated locally"
+ ]
+}

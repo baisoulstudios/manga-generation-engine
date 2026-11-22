@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manga Generation Engine</title>
+<meta name="description" content="A Claude Code skill that turns a short story into a narrated 9:16 manga recap Short in any art style, plus the live gallery of styles it has made.">
+<style>
+:root{--bg:#fbf8f3;--panel:#fff;--fg:#1d1a26;--muted:#625c70;--line:#e6dfd2;--accent:#c7381a;--accent-fg:#fff;--chip:#f1ebe0;--code:#f4efe6;
+--display:"Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14121c;--panel:#1d1a28;--fg:#f0ebf8;--muted:#a59fb8;--line:#33304a;--accent:#ff7a52;--accent-fg:#1a0f08;--chip:#2a2639;--code:#262235;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#14121c;--panel:#1d1a28;--fg:#f0ebf8;--muted:#a59fb8;--line:#33304a;--accent:#ff7a52;--accent-fg:#1a0f08;--chip:#2a2639;--code:#262235;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);padding:0 max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:1080px;margin:0 auto}
+header{padding:48px 0 24px}
+h1{font:800 clamp(2rem,6vw,3.4rem)/1.05 var(--display);margin:0 0 12px;letter-spacing:-.02em;text-wrap:balance}
+.lede{font-size:1.15rem;color:var(--muted);max-width:60ch;margin:0 0 20px}
+h2{font:700 1.5rem/1.2 var(--display);margin:48px 0 6px}
+.sub{color:var(--muted);margin:0 0 20px;max-width:70ch}
+a{color:var(--accent)}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600}
+.btn.alt{background:transparent;color:var(--fg);border:1px solid var(--line)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font:13.5px/1.55 var(--mono);margin:0}
+code{font-family:var(--mono);font-size:.92em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:800 1.4rem var(--display);color:var(--accent)}
+.steps b{display:block}.steps span{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:960/426;object-fit:cover;display:block;background:var(--chip)}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font:700 1.1rem/1.25 var(--display);margin:0}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.78rem;color:var(--muted)}
+.chip{background:var(--chip);border-radius:99px;padding:2px 10px;font-family:var(--mono)}
+.chip.exp{color:var(--accent)}
+details{margin-top:auto}summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.9rem}
+.prompt{margin:8px 0 0;font-size:.82rem;color:var(--fg);background:var(--code);padding:10px;border-radius:8px}
+button.copy{margin-top:8px;font:600 .85rem var(--body);padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:.9rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .8rem var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.note{color:var(--muted);font-size:.92rem}
+.err{padding:14px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Manga generation engine</h1>
+  <p class="lede">Turn a short story into a fast, narrated 9:16 manga recap Short in any art style. One Mac, no cloud API. Every style it generates lands in the gallery below.</p>
+  <div class="links"><a class="btn" href="#styles">Style gallery</a><a class="btn alt" href="#models">Models and voices</a><a class="btn alt" href="#install">Install the skill</a><a class="btn alt" href="https://github.com/baisoulstudios/manga-generation-engine">GitHub</a></div>
+</header>
+
+<h2>How it works</h2>
+<p class="sub">Pacing is measured, not guessed: a cut about every 1.5 to 1.7 seconds, 184 to 188 words per minute, captions of one to three words, silence before the last line.</p>
+<ol class="steps">
+  <li><b>Story</b><span>10-14 short lines, about 155 words, ending on a hook</span></li>
+  <li><b>Voice</b><span>Kokoro am_michael, speed 1.2</span></li>
+  <li><b>Timing</b><span>word alignment, then a beat sheet</span></li>
+  <li><b>Images</b><span>one picture per scene, from scratch, characters locked by description</span></li>
+  <li><b>Sound</b><span>sampled score and real foley per sound word</span></li>
+  <li><b>Render</b><span>1080x1920 MP4, -14 LUFS</span></li>
+</ol>
+
+<h2 id="styles">Style gallery</h2>
+<p class="sub">Each style is one paragraph of look traits. The sheets show four scenes of <em>Pepper&amp;Carrot</em> episode 6 redrawn with it. This page and the skill read the same registry, so a new or updated style appears in both. <span id="stamp"></span></p>
+<div class="grid" id="grid"><div class="err">Loading styles…</div></div>
+
+<h2 id="models">Models and voices</h2>
+<p class="sub">What we actually run, with versions. Nothing large is stored in the repository: download the models as described.</p>
+<div class="tablewrap"><table id="models-table"><thead><tr><th>Role</th><th>Model</th><th>Where</th><th>Licence</th><th>Settings</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Voice: only one so far, Kokoro <code>am_michael</code> at speed 1.2. Full setup steps are in <a href="https://github.com/baisoulstudios/manga-generation-engine/blob/main/manga-generation-engine/REQUIREMENTS.md">REQUIREMENTS.md</a> in the repository.</p>
+
+<h2 id="install">Install the skill</h2>
+<p class="sub">Copy the skill folder into Claude Code's skills folder, then ask for a manga recap Short.</p>
+<pre>mkdir -p ~/.claude/skills &amp;&amp; cp -R skill/manga-recap-short ~/.claude/skills/
+sh ~/.claude/skills/manga-recap-short/scripts/setup_check.sh</pre>
+<h2>Add or update a style</h2>
+<pre>python3 scripts/style_registry.py add mystyle --title "My style" --desc "One line." \
+  --prompt-file look.txt --frames a.png,b.png,c.png,d.png
+python3 scripts/style_registry.py sync --install
+python3 scripts/style_registry.py publish -m "Add mystyle" --yes</pre>
+<p class="note">Reference images must be original art you generated. Prompts describe a look; they never name a show, character or costume.</p>
+
+<footer>
+  Sample story: <a href="https://www.peppercarrot.com">Pepper&amp;Carrot</a> episode 6, "The Potion Contest", by David Revoy, English translation by Alex Gryson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The styled sheets are derivative retellings with new art. Music samples are CC0 (Versilian Studios: VSCO 2 CE, VCSL).
+</footer>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function load(path) { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); }
+function card(s) {
+  const el = document.createElement('article'); el.className = 'card';
+  el.innerHTML = `<img src="${esc(s.image)}" alt="Four scenes drawn in the ${esc(s.title)} style" loading="lazy">
+  <div class="cb"><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p>
+  <div class="meta"><span class="chip">${esc(s.key)}</span><span class="chip ${s.status === 'stable' ? '' : 'exp'}">${esc(s.status)}</span><span>updated ${esc(s.updated)}</span></div>
+  <details><summary>Prompt</summary><p class="prompt">${esc(s.prompt)}</p><button class="copy" type="button">Copy prompt</button></details></div>`;
+  el.querySelector('button').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(s.prompt); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select the text and copy'; }
+    setTimeout(() => e.target.textContent = 'Copy prompt', 1800);
+  });
+  return el;
+}
+(async () => {
+  try {
+    const d = await load('data/styles.json'); const g = $('#grid'); g.textContent = '';
+    d.styles.forEach(s => g.appendChild(card(s))); $('#stamp').textContent = `${d.styles.length} styles, last change ${d.updated}.`;
+  } catch (e) { $('#grid').innerHTML = '<div class="err">Could not load the style list. If you opened this file directly, serve the folder instead: <code>python3 -m http.server</code>.</div>'; }
+  try {
+    const m = await load('data/models.json'); const tb = $('#models-table tbody');
+    tb.innerHTML = m.models.map(x => `<tr><td>${esc(x.role)}</td><td><a href="${esc(x.link)}">${esc(x.name)}</a><br><span class="note">${esc(x.license)}</span></td><td>${esc(x.via)}<br><code>${esc(x.id)}</code></td><td>${esc(x.license)}</td><td>${esc(x.settings)}</td></tr>`).join('');
+  } catch (e) { $('#models-table').outerHTML = '<div class="err">Could not load the model list.</div>'; }
+})();
+</script>
+</body>
+</html>

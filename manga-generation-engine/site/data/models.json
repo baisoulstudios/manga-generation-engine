@@ -1,0 +1,64 @@
+{
+ "models": [
+  {
+   "role": "Text-to-image",
+   "name": "Z-Image-Turbo, 4-bit (MLX)",
+   "id": "mflux-community/z-image-turbo-mflux-q4",
+   "via": "mflux 0.24.0 (uv tool install mflux), Apple silicon",
+   "license": "Apache-2.0",
+   "link": "https://huggingface.co/mflux-community/z-image-turbo-mflux-q4",
+   "settings": "640x1136, 9 steps, seed = 700 + scene number, about 25 s per image on an idle Mac (80 s when the machine is busy)",
+   "notes": "Downloaded automatically on first run. Base model: Tongyi-MAI/Z-Image-Turbo. Text-to-image only: image-to-image cannot restyle (see lessons.md). Generate every style from scratch."
+  },
+  {
+   "role": "Narration voice",
+   "name": "Kokoro-82M ONNX v1.0, voice am_michael",
+   "id": "kokoro-v1.0.onnx (about 326 MB) + voices-v1.0.bin (about 28 MB)",
+   "via": "kokoro-onnx 0.6.1, Python 3.11-3.13 (we use 3.12)",
+   "license": "Apache-2.0",
+   "link": "https://github.com/thewh1teagle/kokoro-onnx/releases",
+   "settings": "voice am_michael (American male), speed 1.2, lang en-us, 24 kHz; 0.3 s between sentences, 0.55 s before the last line; about 184-188 words per minute",
+   "notes": "Offline. Put both files in one folder and export KOKORO_DIR. Download them from the model-files-v1.0 release. Not stored in this repo (too large)."
+  },
+  {
+   "role": "Word timing (optional)",
+   "name": "Word-level aligner (WhisperX class)",
+   "id": "any tool that outputs words with start and end seconds",
+   "via": "scripts/align.py reads hypit's narration-asr.json; without it use align.py --estimate",
+   "license": "n/a",
+   "link": "https://github.com/m-bain/whisperX",
+   "settings": "estimate mode spreads words over each line by character count: captions can be a fraction of a second off",
+   "notes": "Exact timing is nicer, never required."
+  },
+  {
+   "role": "Score and foley",
+   "name": "VSCO 2 CE and VCSL sample libraries",
+   "id": "cellos_pizz, marimba, frame_drum, cajon, shaker",
+   "via": "lemo-opuscar tools/fetch.sh music, played by core/audio/sampler.py",
+   "license": "CC0",
+   "link": "https://versilian-studios.com/vsco-community/",
+   "settings": "132 bpm, D minor, progression D-Bb-F-C; score ducks 55% under the voice and stops before the last two lines; one real foley sound per kana word",
+   "notes": "No synths, risers, drones or sci-fi sounds. Real recordings only."
+  },
+  {
+   "role": "Renderer",
+   "name": "lemo-opuscar film library",
+   "id": "commit 00a7f9ec99c8686265a8ca4ed9a3fdaaf27ea6f4 (2026-11-17)",
+   "via": "node 20+ (we use 26.8.2), headless Chromium, ffmpeg",
+   "license": "mixed, see its LICENSE",
+   "link": "https://github.com/lemomo-ai/lemo-opuscar",
+   "settings": "1080x1920, 30 fps, two workers, mux at -14 LUFS, 720p CRF 27 copy for sending",
+   "notes": "Not copied into this repo: clone it and export LEMO_LIB. The skill's engine.js and mix.py plug into its page contract (window.render, DUR, EV, READY)."
+  },
+  {
+   "role": "Fonts",
+   "name": "Fredoka (captions), Dela Gothic One (kana sound words)",
+   "id": "woff2 subsets in skill/manga-recap-short/template/fonts",
+   "via": "Google Fonts",
+   "license": "SIL Open Font License",
+   "link": "https://fonts.google.com/",
+   "settings": "captions Fredoka 700, 1-3 words at 53% of the frame height; sound words Dela at the frame edges",
+   "notes": "Dela has no Latin glyphs: Latin text must use Fredoka."
+  }
+ ]
+}

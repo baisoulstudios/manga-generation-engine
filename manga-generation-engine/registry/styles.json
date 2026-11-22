@@ -1,0 +1,70 @@
+{
+ "styles": [
+  {
+   "key": "bright",
+   "status": "stable",
+   "notes": "Reference sheet: four scenes of Pepper&Carrot ep. 6 (CC BY 4.0, David Revoy) redrawn from scratch with this style.",
+   "added": "2026-11-22",
+   "prompt": "full-colour Korean manhwa webtoon illustration, polished digital cel-shading with crisp dark linework, vivid saturated colours, glossy highlights, dramatic rim light and glow, dynamic cinematic camera angle, rich painterly background, vertical composition. Absolutely no text, no letters, no words, no speech bubbles, no sound effects, no watermark, no logo, no panel borders.",
+   "title": "Bright anime webtoon",
+   "desc": "Glossy colour webtoon look with cel shading and vivid saturation. The friendliest style; the default for a first test.",
+   "image": "img/bright.jpg",
+   "updated": "2026-11-22"
+  },
+  {
+   "key": "dark",
+   "status": "stable",
+   "notes": "Reference sheet: four scenes of Pepper&Carrot ep. 6 (CC BY 4.0, David Revoy) redrawn from scratch with this style.",
+   "added": "2026-11-22",
+   "prompt": "dark-fantasy Korean manhwa webtoon illustration, mature seinen look with realistic anime proportions, sharp detailed cel-shading and bold dark ink linework, high-contrast cinematic lighting, deep shadows with glowing neon accents in cyan, violet and amber, gritty painterly background detail, dramatic dynamic camera angle, vertical composition. Not cute, no chibi. Absolutely no text, no letters, no words, no speech bubbles, no sound effects, no watermark, no logo, no panel borders.",
+   "title": "Dark-fantasy manhwa",
+   "desc": "Mature proportions, bold ink line, deep shadow with cyan, violet and amber glow. Needs \"not cute, no chibi\" and strong character descriptions.",
+   "image": "img/dark.jpg",
+   "updated": "2026-11-22"
+  },
+  {
+   "key": "slayer",
+   "status": "stable",
+   "notes": "Reference sheet: four scenes of Pepper&Carrot ep. 6 (CC BY 4.0, David Revoy) redrawn from scratch with this style.",
+   "added": "2026-11-22",
+   "prompt": "premium Japanese TV anime key frame, Taisho-era shonen action look, clean confident dark ink outlines with slightly varied line weight, bold saturated colour with deep blacks, painterly atmospheric backgrounds with haze in the distance, dramatic cinematic lighting and rim light, stylised ukiyo-e swirling wave and flame ribbons with white foam and ink-brush edges around the action, volumetric glowing effects, dynamic low camera angle, vertical composition. Absolutely no text, no letters, no words, no speech bubbles, no sound effects, no watermark, no logo, no panel borders.",
+   "title": "Japanese TV-anime (ukiyo-e waves)",
+   "desc": "Premium TV-anime key frames: confident ink line, saturated colour on deep blacks, hazy painted backgrounds, ukiyo-e wave and flame ribbons. Written from published analysis of the look; traits only. The wave motif repeats in almost every frame.",
+   "image": "img/slayer.jpg",
+   "updated": "2026-11-22"
+  },
+  {
+   "key": "retro",
+   "status": "stable",
+   "notes": "Reference sheet: four scenes of Pepper&Carrot ep. 6 (CC BY 4.0, David Revoy) redrawn from scratch with this style.",
+   "added": "2026-11-22",
+   "prompt": "1990s Japanese anime and manga cel illustration, thick clean ink outlines, soft airbrushed colour with a slightly faded film-print palette, flat bold shapes, sparkling highlight eyes, vintage anime key-art look. Absolutely no text, no letters, no words, no speech bubbles, no sound effects, no watermark, no logo, no panel borders.",
+   "title": "Retro 90s colour manga",
+   "desc": "Thick outlines, soft airbrush, faded film-print palette, sparkling highlight eyes.",
+   "image": "img/retro.jpg",
+   "updated": "2026-11-22"
+  },
+  {
+   "key": "paint",
+   "status": "stable",
+   "notes": "Reference sheet: four scenes of Pepper&Carrot ep. 6 (CC BY 4.0, David Revoy) redrawn from scratch with this style.",
+   "added": "2026-11-22",
+   "prompt": "painterly fantasy storybook illustration, gouache and watercolour texture with visible brush strokes, warm soft light, rich muted colours, hand-painted picture-book look. Absolutely no text, no letters, no words, no speech bubbles, no sound effects, no watermark, no logo, no panel borders.",
+   "title": "Painterly storybook",
+   "desc": "Gouache and watercolour texture with visible brush strokes, warm light, hand-painted picture-book feel.",
+   "image": "img/paint.jpg",
+   "updated": "2026-11-22"
+  },
+  {
+   "key": "three",
+   "status": "stable",
+   "notes": "Reference sheet: four scenes of Pepper&Carrot ep. 6 (CC BY 4.0, David Revoy) redrawn from scratch with this style.",
+   "added": "2026-11-22",
+   "prompt": "stylised 3D animated feature-film render, smoothly sculpted characters, soft global illumination, subsurface-scattered skin, shallow depth of field, cinematic Pixar-like look. Absolutely no text, no letters, no words, no speech bubbles, no sound effects, no watermark, no logo, no panel borders.",
+   "title": "Stylised 3D animated film",
+   "desc": "Smooth sculpted characters, soft global illumination, shallow depth of field.",
+   "image": "img/three.jpg",
+   "updated": "2026-11-22"
+  }
+ ]
+}
