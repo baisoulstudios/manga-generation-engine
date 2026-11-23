@@ -36,12 +36,13 @@ Each style is one paragraph of look traits plus a reference sheet of four scenes
 <!-- STYLES:START -->
 | Key | Style | Status | Updated |
 |---|---|---|---|
-| `bright` | Bright anime webtoon: Glossy colour webtoon look with cel shading and vivid saturation. The friendliest style; the default for a first test. | stable | 2026-11-22 |
-| `dark` | Dark-fantasy manhwa: Mature proportions, bold ink line, deep shadow with cyan, violet and amber glow. Needs "not cute, no chibi" and strong character descriptions. | stable | 2026-11-22 |
-| `slayer` | Japanese TV-anime (ukiyo-e waves): Premium TV-anime key frames: confident ink line, saturated colour on deep blacks, hazy painted backgrounds, ukiyo-e wave and flame ribbons. Written from published analysis of the look; traits only. The wave motif repeats in almost every frame. | stable | 2026-11-22 |
-| `retro` | Retro 90s colour manga: Thick outlines, soft airbrush, faded film-print palette, sparkling highlight eyes. | stable | 2026-11-22 |
-| `paint` | Painterly storybook: Gouache and watercolour texture with visible brush strokes, warm light, hand-painted picture-book feel. | stable | 2026-11-22 |
-| `three` | Stylised 3D animated film: Smooth sculpted characters, soft global illumination, shallow depth of field. | stable | 2026-11-22 |
+| `bright` | Bright anime webtoon: Glossy colour webtoon look with cel shading and vivid saturation. The friendliest style; the default for a first test. | stable | 2026-11-23 |
+| `dark` | Dark-fantasy manhwa: Mature proportions, bold ink line, deep shadow with cyan, violet and amber glow. Needs "not cute, no chibi" and strong character descriptions. | stable | 2026-11-23 |
+| `slayer` | Japanese TV-anime (ukiyo-e waves): Premium TV-anime key frames: confident ink line, saturated colour on deep blacks, hazy painted backgrounds, ukiyo-e wave and flame ribbons. Written from published analysis of the look; traits only. The wave motif repeats in almost every frame. | stable | 2026-11-23 |
+| `retro` | Retro 90s colour manga: Thick outlines, soft airbrush, faded film-print palette, sparkling highlight eyes. | stable | 2026-11-23 |
+| `paint` | Painterly storybook: Gouache and watercolour texture with visible brush strokes, warm light, hand-painted picture-book feel. | stable | 2026-11-23 |
+| `three` | Stylised 3D animated film: Smooth sculpted characters, soft global illumination, shallow depth of field. | stable | 2026-11-23 |
+| `ember` | Ember and slash: Heavy ink outlines, crimson dusk light, floating embers and cyan slash streaks with radial impact lines, over richly detailed backgrounds. | stable | 2026-11-23 |
 <!-- STYLES:END -->
 
 ### Add or update a style, and publish it

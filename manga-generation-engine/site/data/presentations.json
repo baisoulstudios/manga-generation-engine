@@ -1,0 +1,51 @@
+{
+ "routes": [
+  {
+   "key": "generate",
+   "title": "Generate original art",
+   "desc": "Every scene is drawn from your story by the local image model, in the art style you pick. Works for any story and copies nothing. About 25 s per image on an idle Apple-silicon Mac.",
+   "status": "stable",
+   "updated": "2026-11-23",
+   "demo": "demo/generate.mp4",
+   "poster": "img/generate-poster.jpg"
+  },
+  {
+   "key": "own-pages",
+   "title": "Use your own pages",
+   "desc": "Frames are cut straight from your PDF or page images (direct screenshots): fastest and exact. Only for pages you own or may use (your own work, a licence, CC BY, public domain). The skill asks before it starts.",
+   "status": "stable",
+   "updated": "2026-11-23",
+   "demo": "demo/own-pages.mp4",
+   "poster": "img/own-pages-poster.jpg"
+  }
+ ],
+ "presentations": [
+  {
+   "key": "plain",
+   "title": "Plain captions",
+   "desc": "Captions only, with the voice and score. The cleanest look: best for quiet or serious stories and for panels that already carry a lot of lettering.",
+   "status": "stable",
+   "updated": "2026-11-23",
+   "demo": "demo/plain.mp4",
+   "poster": "img/plain-poster.jpg"
+  },
+  {
+   "key": "kana",
+   "title": "Japanese sound words",
+   "desc": "Katakana sound-effect words (ガバッ, ゴクリ, ドーン) pop on the beat with the matching real foley and speed lines. The manga feel without extra text boxes.",
+   "status": "stable",
+   "updated": "2026-11-23",
+   "demo": "demo/kana.mp4",
+   "poster": "img/kana-poster.jpg"
+  },
+  {
+   "key": "cards",
+   "title": "Sound words + title cards",
+   "desc": "Sound words plus HUD title cards (WARNING, TARGET, BOSS) on the plot turns. The most game-like, best for action and comedy; use three to five cards, not more.",
+   "status": "stable",
+   "updated": "2026-11-23",
+   "demo": "demo/cards.mp4",
+   "poster": "img/cards-poster.jpg"
+  }
+ ]
+}

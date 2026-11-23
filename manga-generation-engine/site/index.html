@@ -27,6 +27,7 @@ code{font-family:var(--mono);font-size:.92em}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
 .steps li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;counter-increment:s}
 .steps li::before{content:counter(s);display:block;font:800 1.4rem var(--display);color:var(--accent)}
+.steps.flow{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
 .steps b{display:block}.steps span{color:var(--muted);font-size:.9rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
@@ -47,6 +48,8 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vert
 th{font:700 .8rem var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
 tr:last-child td{border-bottom:0}
 .note{color:var(--muted);font-size:.92rem}
+.card video{width:100%;max-height:420px;background:#000;display:block;object-fit:contain}
+.card .pic{aspect-ratio:auto}
 .err{padding:14px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
 footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
 </style>
@@ -55,37 +58,51 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:v
 <div class="wrap">
 <header>
   <h1>Manga generation engine</h1>
-  <p class="lede">Turn a short story into a fast, narrated 9:16 manga recap Short in any art style. One Mac, no cloud API. Every style it generates lands in the gallery below.</p>
-  <div class="links"><a class="btn" href="#styles">Style gallery</a><a class="btn alt" href="#models">Models and voices</a><a class="btn alt" href="#install">Install the skill</a><a class="btn alt" href="https://github.com/baisoulstudios/manga-generation-engine">GitHub</a></div>
+  <p class="lede">Turn a short story into a fast, narrated 9:16 manga recap Short, either with art generated from your story or cut straight from your own pages. One Mac, no cloud API. Every look it makes lands in the library below, with a short demo you can play.</p>
+  <div class="links"><a class="btn" href="#flow">How you use it</a><a class="btn alt" href="#styles">Art styles</a><a class="btn alt" href="#present">Sound words and cards</a><a class="btn alt" href="#models">Models and voices</a><a class="btn alt" href="#install">Install the skill</a><a class="btn alt" href="https://github.com/baisoulstudios/manga-generation-engine">GitHub</a></div>
 </header>
 
-<h2>How it works</h2>
-<p class="sub">Pacing is measured, not guessed: a cut about every 1.5 to 1.9 seconds, 184 to 235 words per minute depending on the setting, captions of one to four words, silence before the last line. The skill asks every time whether to generate the art or cut it from your own pages.</p>
-<ol class="steps">
-  <li><b>Story</b><span>10-14 short lines, about 155 words, ending on a hook</span></li>
-  <li><b>Voice</b><span>Kokoro (am_michael or af_heart), speed tuned to the length</span></li>
-  <li><b>Timing</b><span>word alignment, then a beat sheet</span></li>
-  <li><b>Pictures</b><span>your choice: generated per scene with locked characters, or cut from your own pages</span></li>
-  <li><b>Sound</b><span>sampled score and real foley per sound word</span></li>
-  <li><b>Render</b><span>1080x1920 MP4, -14 LUFS</span></li>
+<h2 id="flow">How you use it</h2>
+<p class="sub">You talk to Claude Code with the skill installed. It asks before it spends time, shows you the options with pictures and short clips, and follows whatever you choose.</p>
+<ol class="steps flow">
+  <li><b>Ask</b><span>"Make a recap Short of this story" (or "from my PDF")</span></li>
+  <li><b>Pick the route</b><span>generate original art, or use your own pages (it asks if you hold the rights)</span></li>
+  <li><b>Pick the look</b><span>it sends a reference sheet and a 9 s demo of each art style, then of plain / sound words / cards</span></li>
+  <li><b>Pick the voice</b><span>it plays a few narrator samples at the target pace</span></li>
+  <li><b>Script</b><span>about 230 words for a 62 s Short: strongest fact first, cliffhanger last</span></li>
+  <li><b>Build</b><span>voice, timing, pictures, sound, render, with a frame check</span></li>
+  <li><b>Deliver</b><span>you get the MP4 and can switch the look or the route and re-render</span></li>
 </ol>
 
-<h2 id="styles">Style gallery</h2>
-<p class="sub">Each style is one paragraph of look traits. The sheets show four scenes of <em>Pepper&amp;Carrot</em> episode 6 redrawn with it. This page and the skill read the same registry, so a new or updated style appears in both. <span id="stamp"></span></p>
+<h2 id="route-choice">Two routes for the pictures</h2>
+<p class="sub">Both routes share the script, voice, timing, sound and render. Only where the pictures come from differs.</p>
+<div class="grid" id="routegrid"><div class="err">Loading…</div></div>
+
+<h2 id="styles">Art styles (generate route)</h2>
+<p class="sub">Each style is one paragraph of look traits. The sheets show four scenes of <em>Pepper&amp;Carrot</em> episode 6 redrawn with it, and the clip is nine seconds of the finished Short. This page and the skill read the same registry, so a new or updated style appears in both. <span id="stamp"></span></p>
 <div class="grid" id="grid"><div class="err">Loading styles…</div></div>
+
+<h2 id="present">Sound words and cards (both routes)</h2>
+<p class="sub">What is drawn on top of the pictures. The same cut can be rendered in each mode; the demos below are one 9-second window of the same Short.</p>
+<div class="grid" id="pres"><div class="err">Loading…</div></div>
 
 <h2 id="models">Models and voices</h2>
 <p class="sub">What we actually run, with versions. Nothing large is stored in the repository: download the models as described.</p>
 <div class="tablewrap"><table id="models-table"><thead><tr><th>Role</th><th>Model</th><th>Where</th><th>Licence</th><th>Settings</th></tr></thead><tbody></tbody></table></div>
-<p class="note">Voice: only one so far, Kokoro <code>am_michael</code> at speed 1.2. Full setup steps are in <a href="https://github.com/baisoulstudios/manga-generation-engine/blob/main/manga-generation-engine/REQUIREMENTS.md">REQUIREMENTS.md</a> in the repository.</p>
+<p class="note">Voices: Kokoro <code>am_michael</code> (careful, about 185 wpm) and <code>af_heart</code> (snappy, about 220 wpm). Full setup steps are in <a href="https://github.com/baisoulstudios/manga-generation-engine/blob/main/manga-generation-engine/REQUIREMENTS.md">REQUIREMENTS.md</a> in the repository.</p>
 
 <h2 id="install">Install the skill</h2>
 <p class="sub">Copy the skill folder into Claude Code's skills folder, then ask for a manga recap Short.</p>
 <pre>mkdir -p ~/.claude/skills &amp;&amp; cp -R skill/manga-recap-short ~/.claude/skills/
 sh ~/.claude/skills/manga-recap-short/scripts/setup_check.sh</pre>
+<h2>See the options from the skill</h2>
+<pre>python3 ~/.claude/skills/manga-recap-short/scripts/style_registry.py preview            # every sheet and clip, fetched from this site
+python3 ~/.claude/skills/manga-recap-short/scripts/style_registry.py preview dark kana  # just these
+python3 ~/.claude/skills/manga-recap-short/scripts/style_registry.py gallery            # prints this page's URL</pre>
 <h2>Add or update a style</h2>
 <pre>python3 scripts/style_registry.py add mystyle --title "My style" --desc "One line." \
   --prompt-file look.txt --frames a.png,b.png,c.png,d.png
+python3 scripts/style_registry.py demo mystyle finished.mp4 --start 24 --len 9
 python3 scripts/style_registry.py sync --install
 python3 scripts/style_registry.py publish -m "Add mystyle" --yes</pre>
 <p class="note">Reference images must be original art you generated. Prompts describe a look; they never name a show, character or costume.</p>
@@ -98,9 +115,19 @@ python3 scripts/style_registry.py publish -m "Add mystyle" --yes</pre>
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function load(path) { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); }
+function media(x, alt) {
+  const pic = x.image && !x.image.endsWith('-poster.jpg') ? `<img src="${esc(x.image)}" alt="${esc(alt)}" loading="lazy">` : '';
+  const vid = x.demo ? `<video controls playsinline preload="none" poster="${esc(x.poster || '')}" src="${esc(x.demo)}" aria-label="Demo clip: ${esc(x.title)}"></video>` : '';
+  return pic + vid;
+}
+function plain(x, kind) {
+  const el = document.createElement('article'); el.className = 'card';
+  el.innerHTML = `${media(x, x.title)}<div class="cb"><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><div class="meta"><span class="chip">${esc(x.key)}</span><span>${esc(kind)}, updated ${esc(x.updated)}</span></div></div>`;
+  return el;
+}
 function card(s) {
   const el = document.createElement('article'); el.className = 'card';
-  el.innerHTML = `<img src="${esc(s.image)}" alt="Four scenes drawn in the ${esc(s.title)} style" loading="lazy">
+  el.innerHTML = `${media(s, 'Four scenes drawn in the ' + s.title + ' style')}
   <div class="cb"><h3>${esc(s.title)}</h3><p>${esc(s.desc)}</p>
   <div class="meta"><span class="chip">${esc(s.key)}</span><span class="chip ${s.status === 'stable' ? '' : 'exp'}">${esc(s.status)}</span><span>updated ${esc(s.updated)}</span></div>
   <details><summary>Prompt</summary><p class="prompt">${esc(s.prompt)}</p><button class="copy" type="button">Copy prompt</button></details></div>`;
@@ -115,6 +142,11 @@ function card(s) {
     const d = await load('data/styles.json'); const g = $('#grid'); g.textContent = '';
     d.styles.forEach(s => g.appendChild(card(s))); $('#stamp').textContent = `${d.styles.length} styles, last change ${d.updated}.`;
   } catch (e) { $('#grid').innerHTML = '<div class="err">Could not load the style list. If you opened this file directly, serve the folder instead: <code>python3 -m http.server</code>.</div>'; }
+  try {
+    const p = await load('data/presentations.json');
+    const r = $('#routegrid'); r.textContent = ''; p.routes.forEach(x => r.appendChild(plain(x, 'route')));
+    const g2 = $('#pres'); g2.textContent = ''; p.presentations.forEach(x => g2.appendChild(plain(x, 'mode')));
+  } catch (e) { $('#routegrid').innerHTML = $('#pres').innerHTML = '<div class="err">Could not load the route and mode list.</div>'; }
   try {
     const m = await load('data/models.json'); const tb = $('#models-table tbody');
     tb.innerHTML = m.models.map(x => `<tr><td>${esc(x.role)}</td><td><a href="${esc(x.link)}">${esc(x.name)}</a><br><span class="note">${esc(x.license)}</span></td><td>${esc(x.via)}<br><code>${esc(x.id)}</code></td><td>${esc(x.license)}</td><td>${esc(x.settings)}</td></tr>`).join('');

@@ -9,7 +9,9 @@
    "title": "Bright anime webtoon",
    "desc": "Glossy colour webtoon look with cel shading and vivid saturation. The friendliest style; the default for a first test.",
    "image": "img/bright.jpg",
-   "updated": "2026-11-22"
+   "updated": "2026-11-23",
+   "demo": "demo/bright.mp4",
+   "poster": "img/bright-poster.jpg"
   },
   {
    "key": "dark",
@@ -20,7 +22,9 @@
    "title": "Dark-fantasy manhwa",
    "desc": "Mature proportions, bold ink line, deep shadow with cyan, violet and amber glow. Needs \"not cute, no chibi\" and strong character descriptions.",
    "image": "img/dark.jpg",
-   "updated": "2026-11-22"
+   "updated": "2026-11-23",
+   "demo": "demo/dark.mp4",
+   "poster": "img/dark-poster.jpg"
   },
   {
    "key": "slayer",
@@ -31,7 +35,9 @@
    "title": "Japanese TV-anime (ukiyo-e waves)",
    "desc": "Premium TV-anime key frames: confident ink line, saturated colour on deep blacks, hazy painted backgrounds, ukiyo-e wave and flame ribbons. Written from published analysis of the look; traits only. The wave motif repeats in almost every frame.",
    "image": "img/slayer.jpg",
-   "updated": "2026-11-22"
+   "updated": "2026-11-23",
+   "demo": "demo/slayer.mp4",
+   "poster": "img/slayer-poster.jpg"
   },
   {
    "key": "retro",
@@ -42,7 +48,9 @@
    "title": "Retro 90s colour manga",
    "desc": "Thick outlines, soft airbrush, faded film-print palette, sparkling highlight eyes.",
    "image": "img/retro.jpg",
-   "updated": "2026-11-22"
+   "updated": "2026-11-23",
+   "demo": "demo/retro.mp4",
+   "poster": "img/retro-poster.jpg"
   },
   {
    "key": "paint",
@@ -53,7 +61,9 @@
    "title": "Painterly storybook",
    "desc": "Gouache and watercolour texture with visible brush strokes, warm light, hand-painted picture-book feel.",
    "image": "img/paint.jpg",
-   "updated": "2026-11-22"
+   "updated": "2026-11-23",
+   "demo": "demo/paint.mp4",
+   "poster": "img/paint-poster.jpg"
   },
   {
    "key": "three",
@@ -64,7 +74,20 @@
    "title": "Stylised 3D animated film",
    "desc": "Smooth sculpted characters, soft global illumination, shallow depth of field.",
    "image": "img/three.jpg",
-   "updated": "2026-11-22"
+   "updated": "2026-11-23",
+   "demo": "demo/three.mp4",
+   "poster": "img/three-poster.jpg"
+  },
+  {
+   "key": "ember",
+   "status": "stable",
+   "notes": "Made from the traits of a Japanese TV-anime action look; no show, character or costume is named. Needs a place in every scene prompt so close-ups stay readable.",
+   "added": "2026-11-23",
+   "prompt": "premium Japanese TV anime action key frame, Taisho-era shonen look, heavy confident dark ink outlines with strongly varied line weight, deep blacks and rich saturated colour, warm crimson-red dusk lighting with glowing orange ember sparks and drifting ash floating through the air, razor-thin cyan and electric-blue slash streaks and speed lines at the edges of the frame, radial impact lines, tilted dutch-angle framing, dramatic rim light and volumetric glow, painterly atmospheric backgrounds, dynamic camera angle, vertical composition. Highly detailed, richly detailed intricate background environment with depth in foreground, middle ground and distance, the whole location clearly visible and easy to read at a glance, rich fine detail in props, architecture and foliage, cinematic composition, sharp crisp detail. Absolutely no text, no letters, no words, no speech bubbles, no sound effects, no watermark, no logo, no panel borders.",
+   "title": "Ember and slash",
+   "desc": "Heavy ink outlines, crimson dusk light, floating embers and cyan slash streaks with radial impact lines, over richly detailed backgrounds.",
+   "image": "img/ember.jpg",
+   "updated": "2026-11-23"
   }
  ]
 }

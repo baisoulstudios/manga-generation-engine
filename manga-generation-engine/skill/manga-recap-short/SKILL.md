@@ -9,6 +9,16 @@ One story, one narration, any number of art styles. The pipeline is the one that
 
 **Result:** `<name>-<style>.mp4` (720p, 6-8 MB, fits a chat attachment) and `<name>-<style>-full.mp4` (1080x1920), about 50-55 s, with voice, sound effects, score and captions.
 
+## The user flow (what the user experiences)
+
+1. **Ask.** "Make a recap Short of <story>" or "from my PDF".
+2. **Route.** Generate original art, or use their own pages. (Skipped when the request already says; own pages trigger the rights question.)
+3. **Look.** The skill runs `style_registry.py preview <keys>` and sends each option as a reference sheet plus a 9 s demo clip (`SendUserFile`), then asks which they want: an art style (generate route: `bright dark slayer ember retro paint three`) and a presentation mode (both routes: `plain`, `kana`, `cards`). Anyone can browse the same library at the gallery URL (`style_registry.py gallery`).
+4. **Voice.** A few narrator samples at the target pace; they pick by ear.
+5. **Script.** About 230 words for a 62 s Short (60-65 s like the reference channels): strongest fact first, a cliffhanger last. They can change it.
+6. **Build.** Voice, timing, beat sheet, pictures (generated or cut), sound, render. A frame strip is checked before anything is sent.
+7. **Deliver and switch.** The 720p MP4 is sent. Another look or mode is a re-render, not a restart: `render.sh <name> <style> --presentation plain|kana|cards`.
+
 ## What you need
 
 | Need | Where it comes from |
@@ -39,7 +49,7 @@ Rules for the answer:
 
 Paths: `S` = this skill folder. All commands run from anywhere; scripts find the library by `LEMO_LIB`.
 
-0. **Route and voice.** Settle the route (Step 0) and the narrator voice. Voice: offer a few Kokoro samples of the first four script lines (`am_michael`, `af_heart`, `bm_george`, `am_adam`, ...) at the target pace and let the user pick by ear.
+0. **Route, look and voice.** Settle the route (Step 0), then the look: send the previews (art style on the generate route, presentation mode on both) and let the user choose. Then the narrator voice: offer a few Kokoro samples of the first four script lines (`am_michael`, `af_heart`, `bm_george`, `am_adam`, ...) at the target pace and let the user pick by ear.
 1. **Story first.** (Optional but recommended: **study a reference channel**, below, to copy its hook and ending, never its words.) Read `reference/pacing.md`. Write the first part of the story in 10-14 lines, 150-160 words, ending on a question or a hook ("Find out in part two."). One idea per line, short sentences. Do not tell the whole story: the Short is part one.
 2. **Project.** `sh S/scripts/new_project.sh my-story` creates `$LIB/films/my-story/` with the engine, fonts and the example story files to overwrite.
    - `narration.txt` — `01|First sentence.` one row per line.
@@ -58,9 +68,29 @@ Paths: `S` = this skill folder. All commands run from anywhere; scripts find the
 
 When the user names a channel to match (Akiel Runes was measured this way): work from files **they** supply (downloaded Shorts in a folder) and never download videos yourself. Transcribe locally (`mlx_whisper` with `word_timestamps=True`, or faster-whisper) and measure per video: length, words, wpm, pauses over 0.35 s, the first sentence (the hook), the last two (the ending). Copy the *structure*, never the sentences. Measured on the ten latest Akiel Runes Shorts (Nov 2026): 61-65 s, about 264 words, 253 wpm, speech from 0.0 s with no intro, no pauses over 0.35 s, the hero named only as "he"/"she", the funniest or most absurd fact first, chained clauses ("but ... only to ... so"), the narration stops at a cliffhanger and the last line is "The name is <title>.". Our default is slower (see Pacing) so the story stays easy to follow; match the reference's *length*, not its speed, unless the user asks for its speed.
 
-## Sound words and cards: compare, then keep the best
+## Presentation modes: what is drawn on top of the pictures
 
-Kana sound-effect words (`sfx` in `beats.spec.json`, e.g. ガバッ ゴクリ ゾワッ ドーン) show on screen with the matching real foley, and HUD cards (`"hud": "TITLE|MAIN"`) add a title card. They work on both routes. When unsure, render three versions of the same cut and let the user pick: **plain** (captions only), **kana** (sfx on about 2 of 3 beats, never two in a row that sound alike) and **kana + cards** (the same plus 3-5 cards on the plot turns). To compare: copy the project folder (not `mix.wav`, `out/`, `beats.json`), edit `beats.spec.json`, `run.sh make_beats`, `render.sh <copy> <style>`. Only words listed in `reference/sound.md` have a sound; add new ones to `G` in `mix.py`.
+Three modes, the same cut, any route. Put every `sfx` and `hud` mark you want in `beats.spec.json` once; the mode only chooses which marks are used.
+
+| Mode | Shows | Use for |
+|---|---|---|
+| `plain` | captions only, voice and score | quiet or serious stories; pages that already carry a lot of lettering |
+| `kana` | + Japanese sound words (ガバッ ゴクリ ドーン ...) with the matching real foley and speed lines, on about 2 of 3 beats | the manga feel without extra boxes |
+| `cards` (default) | kana + HUD title cards (`"hud": "TITLE|MAIN"`, a title with WARN/BOSS/ELIM turns red), 3-5 cards on the plot turns | action and comedy; the most game-like |
+
+Set it with `"presentation": "plain|kana|cards"` in `config.json`, or per render: `sh S/scripts/render.sh my-story <style> --presentation kana` (rebuilds `beats.json` and the sound for that mode, writes `<name>-<style>-<mode>.mp4`; run modes one after another). When the user is unsure, render two or three modes of one cut and let them choose. Watch for sound words landing on top of lettering already in a page (Route B): move them to a beat on a clean panel. Only words listed in `reference/sound.md` have a sound; add new ones to `G` in `mix.py`.
+
+## Showing the options (demos and the library)
+
+The gallery site and the repo carry a reference sheet (four scenes) and a 9 s demo clip for every art style, route and presentation mode, all from the CC BY sample story. To let the user choose:
+
+```bash
+R=S/scripts/style_registry.py
+python3 $R preview                # all options; or: preview dark slayer kana cards
+python3 $R gallery                # the website URL to send them
+```
+
+`preview` copies the files from a clone, or downloads them from the gallery site when only the skill is installed, and prints `kind  key  title  sheet  clip` per option. Send the sheets and clips with `SendUserFile` (two or three at a time), then ask. Add or refresh a demo with `style_registry.py demo <key> <finished.mp4> --start 24 --len 9` and publish (see below); demos use only the CC BY sample, never someone else's pages.
 
 ## Rules that matter
 
@@ -78,6 +108,7 @@ R=scripts/style_registry.py            # finds the repo from its location, or se
 python3 $R list
 python3 $R add mystyle --title "My style" --desc "One line." --prompt-file look.txt --frames s01.png,s08.png,s20.png,s27.png
 python3 $R update slayer --prompt-file look-v2.txt --frames ...      # only the flags that changed
+python3 $R demo mystyle finished.mp4 --start 24 --len 9     # attach a 9 s demo clip + poster (CC BY sample story only)
 python3 $R sync --install              # regenerate derived files and update ~/.claude/skills/manga-recap-short too
 python3 $R check
 python3 $R publish -m "Update slayer" --yes   # commit + push; the site redeploys itself
