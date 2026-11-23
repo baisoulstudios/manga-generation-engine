@@ -12,12 +12,12 @@
   },
   {
    "role": "Narration voice",
-   "name": "Kokoro-82M ONNX v1.0, voice am_michael",
+   "name": "Kokoro-82M ONNX v1.0, voices am_michael and af_heart",
    "id": "kokoro-v1.0.onnx (about 326 MB) + voices-v1.0.bin (about 28 MB)",
    "via": "kokoro-onnx 0.6.1, Python 3.11-3.13 (we use 3.12)",
    "license": "Apache-2.0",
    "link": "https://github.com/thewh1teagle/kokoro-onnx/releases",
-   "settings": "voice am_michael (American male), speed 1.2, lang en-us, 24 kHz; 0.3 s between sentences, 0.55 s before the last line; about 184-188 words per minute",
+   "settings": "careful: am_michael, speed 1.2, 0.3 s between sentences, 0.55 s before the last line (about 185 wpm). Snappy: af_heart, speed about 1.3 (tune until the length fits), 0.15 s between sentences (about 220 wpm). lang en-us, 24 kHz",
    "notes": "Offline. Put both files in one folder and export KOKORO_DIR. Download them from the model-files-v1.0 release. Not stored in this repo (too large)."
   },
   {

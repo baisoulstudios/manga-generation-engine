@@ -7,16 +7,17 @@ The engine is a [Claude Code skill](skill/manga-recap-short/SKILL.md) plus a sty
 ## What it makes
 
 - 1080x1920 MP4 (and a small 720p copy), voiced, with a sampled score, real foley, 1-3 word captions, kana sound-effect words and HUD cards.
-- Pacing is measured, not guessed: a cut about every 1.5-1.7 s, 184-188 words per minute, 0.3 s between sentences, silence before the last line.
-- Art is generated from scratch per scene from text prompts, with one fixed description per character pasted into every prompt to keep faces consistent.
+- Pacing is measured, not guessed: a cut about every 1.5-1.9 s, 184-188 words per minute (careful) or 220-235 (snappy), 0.12-0.3 s between sentences, silence before the last line. A Short of 60-65 s matches the channels it was measured on.
+- **Two routes for the pictures, asked every time** (the skill follows whatever you say): **A, generate** original art per scene from text prompts, with one fixed description per character pasted into every prompt; or **B, your own pages**: frames cut straight from your PDF or page images, only when you hold the rights (the skill asks).
 
 ## Pipeline
 
-1. **Story**: 10-14 short lines, 150-160 words, ending on a hook.
-2. **Voice**: Kokoro `am_michael`, speed 1.2.
+0. **Route and voice**: ask generate or own pages (with a rights check for own pages); play a few narrator samples.
+1. **Story**: 10-14 short lines (150-160 words), or about 230 words for a 62 s Short, starting on the strongest fact and ending on a hook. Optionally study a reference channel from files you supply (hook, pace, ending).
+2. **Voice**: Kokoro, `am_michael` or `af_heart`, speed tuned until the length fits.
 3. **Timing**: word-level alignment (or an estimate), then a beat sheet: which picture shows on which words.
-4. **Images**: Z-Image-Turbo (4-bit, mflux) at 640x1136, one image per scene, per style.
-5. **Sound**: sampled score plus one foley sound for each kana word on screen.
+4. **Pictures**: Route A: Z-Image-Turbo (4-bit, mflux) at 640x1136, one image per scene, per style. Route B: `cut_panels.py` finds the panels in your PDF, you choose them from numbered contact sheets, and it builds the vertical frames and the beat sheet.
+5. **Sound**: sampled score plus one foley sound for each kana word on screen; plain, kana and kana-plus-cards versions can be rendered and compared.
 6. **Render**: headless Chromium page to MP4, muxed at -14 LUFS.
 
 ## Install the skill

@@ -20,4 +20,13 @@
 - Everything is checked on frames and numbers; the audio is not heard by the agent. Say so.
 
 ## Licensing
+- Route B (frames cut from the user's pages) is allowed only with a clear yes to the rights question; a bare "it's ours" on pages from an unofficial reader site is not enough: ask, and fall back to Route A on any no. With rights confirmed, credit the series and author and drop the "fan recap, not affiliated" wording.
 - Pepper&Carrot (CC BY 4.0, David Revoy) is the sample story: credit author, licence and translator on the end card. Popular commercial manga/anime cannot be downloaded or re-used; describe the style instead (see styles.md).
+
+## Route B (own pages) and pacing, learned Nov 2026
+- `cut_panels.py detect` found 83 panels in a 5-strip webtoon PDF; about 40% were bubble-only slivers or duplicates, so choose from the numbered sheets, do not take them in order.
+- Strips carry black reader margins and white page margins: `compose` trims them before framing.
+- A landscape panel in a 9:16 frame needs the blurred-copy background; the pan/zoom in the engine keeps it from feeling like a slideshow.
+- Kokoro `speed` is not linear in wpm (231 words: 207 wpm at 1.2, 222 at 1.3, 264 at 1.35). Tune by reading the printed wpm and length.
+- Detailed backgrounds: put the place, props and depth in every scene prompt. Flat coloured backdrops make close-ups unreadable, and the viewer cannot tell where a scene is.
+- Kana words and cards: compare plain / kana / kana+cards renders of one cut and let the user choose.
