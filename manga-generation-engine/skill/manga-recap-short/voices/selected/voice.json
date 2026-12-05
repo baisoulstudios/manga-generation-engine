@@ -1,0 +1,33 @@
+{
+ "name": "selected",
+ "decision": "Chosen by the user on 2026-12-05 (sample.m4a, a WhatsApp audio): it is the Gemini voice Kira with the hype style, fast and tight version (speaker similarity to our Kira-hype fast-tight file 1.000). ALL new videos use this voice, generated with Gemini in Google AI Studio. No local generation (Kokoro, OmniVoice) is needed or wanted.",
+ "engine": "gemini",
+ "model": "Gemini 3.8 Flash TTS (aistudio.google.com/generate-speech)",
+ "voice": "Kira",
+ "voice_list": "Feminine filter, 6th entry ('Cool and confident', Medium pitch)",
+ "style": "High-energy hype announcer. Loud, excited and punchy, big rises in pitch, emphasis on every key word, racing pace, grinning delivery, almost no pauses.",
+ "post": {
+  "tighten_max_gap_s": 0.1,
+  "tighten_keep_s": 0.05,
+  "join_gap_s": 0.08,
+  "target_wpm": 250,
+  "tempo": "ffmpeg atempo = 250 / measured wpm of the tightened read (1.0-1.5)"
+ },
+ "measured_fast_tight": {
+  "pitch_median_hz": 248,
+  "pitch_movement_st": 4.23,
+  "syllables_per_s": 4.79,
+  "continuity": 0.87,
+  "sentence_end_st": -0.45,
+  "wpm": 250
+ },
+ "reference_narrator_for_comparison": {
+  "pitch_median_hz": 118,
+  "pitch_movement_st": 3.74,
+  "syllables_per_s": 4.41,
+  "continuity": 0.97,
+  "sentence_end_st": -0.13,
+  "wpm": 252,
+  "note": "male; this voice is the female, higher, livelier counterpart"
+ }
+}

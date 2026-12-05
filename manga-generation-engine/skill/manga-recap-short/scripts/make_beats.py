@@ -24,9 +24,10 @@ beats = []
 for k, s in enumerate(spec):
     ws = L[s['line']]; a = s.get('w', [0, 0])[0]
     beats.append({'n': k + 1, 'line': s['line'], 't0': round(ws[a]['start'] if a > 0 else ws[0]['start'], 3), 'crop': s.get('crop'), 'f1': s.get('f1'), 'f2': s.get('f2'),
-                  'scene': s['scene'], 'bf2': s.get('f2'), 'sfx': s.get('sfx') if PRESENT != 'plain' else None, 'hud': s.get('hud') if PRESENT == 'cards' else None})
+                  'scene': s['scene'], 'focus': s.get('focus'), 'zoom': s.get('zoom'), 'reset': s.get('reset'), 'bf2': s.get('f2'), 'sfx': s.get('sfx') if PRESENT != 'plain' else None, 'hud': s.get('hud') if PRESENT == 'cards' else None})
 for k, b in enumerate(beats): b['t1'] = beats[k + 1]['t0'] if k + 1 < len(beats) else DUR + 2.0
-json.dump({'beats': beats, 'dur': DUR}, open(D + 'beats.json', 'w'), indent=0)
+cam = json.load(open(D + 'config.json')).get('camera') if os.path.exists(D + 'config.json') else None   # {'preset': 'push', 'zoom': [1.55, 2.2], 'ease': 1.32} or absent
+json.dump({'beats': beats, 'dur': DUR, 'camera': cam}, open(D + 'beats.json', 'w'), indent=0)
 ds = [b['t1'] - b['t0'] for b in beats[:-1]]
 print(len(beats), 'beats, avg %.2f s, longest %.2f s, presentation %s (%d sound words, %d cards) -> beats.json' % (sum(ds) / len(ds), max(ds), PRESENT, sum(1 for b in beats if b['sfx']), sum(1 for b in beats if b['hud'])))
 if max(ds) > 3.2: print('warning: a beat is longer than 3.2 s; add a cut inside it')

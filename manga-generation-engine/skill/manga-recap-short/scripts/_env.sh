@@ -23,3 +23,7 @@ if [ -z "$TTSPY" ]; then
   for c in "$PY" "$LIB/../tools/tts-venv/bin/python" "$HOME/tts-venv/bin/python"; do "$c" -c 'import kokoro_onnx, soundfile' 2>/dev/null && TTSPY="$c" && break; done
 fi
 export KOKORO_DIR TTSPY
+# Voice cloning (voices/<kit>): OmniVoice runs in its own python. OMNIPY = a python with omnivoice + torch; OMNI_DIR = the folder with its weights.
+OMNIPY="${OMNI_PY:-$HOME/repos/ytverse/bengali-clone/.venv/bin/python}"; [ -x "$OMNIPY" ] || OMNIPY=""
+OMNI_DIR="${OMNI_DIR:-$HOME/repos/ytverse/bengali-clone/om}"; [ -f "$OMNI_DIR/model.safetensors" ] || OMNI_DIR=""
+export OMNIPY OMNI_DIR

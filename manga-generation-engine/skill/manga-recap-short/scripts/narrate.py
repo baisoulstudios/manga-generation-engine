@@ -5,6 +5,7 @@ Reads   narration.txt   one line per row:  id|sentence      (ids 01, 02, ... in 
 Writes  narration.wav (24 kHz mono), lines.json ([[id, start, end], ...]), tts/<id>.wav
 The measured defaults give about 184 words per minute: slower than the reference Shorts (250) on purpose, so the story can be followed."""
 import sys, os, json, numpy as np, soundfile as sf
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kokoro_onnx import Kokoro
 D = sys.argv[1].rstrip('/') + '/'
 LIB = os.environ.get('LIB') or os.getcwd()   # run through scripts/run.sh, which sets LIB and the working directory
@@ -19,6 +20,8 @@ for i, t in rows:
 SR = 24000; out = []; marks = []; t = 0.0
 for k, (i, _) in enumerate(rows):
     w, sr = sf.read(f'{D}tts/{i}.wav'); w = w if w.ndim == 1 else w.mean(1)
+    if cfg.get('tighten'):   # collapse silences over 0.16 s inside a line (continuous-narrator feel); set "tighten": true in voice_cfg
+        from tighten import tighten; w = tighten(w, sr)
     assert sr == SR, f'unexpected sample rate {sr}'
     gap = (cfg['last_gap'] if k == len(rows) - 1 else cfg['gap']) if k else 0
     out.append(np.zeros(int(gap * SR))); t += gap

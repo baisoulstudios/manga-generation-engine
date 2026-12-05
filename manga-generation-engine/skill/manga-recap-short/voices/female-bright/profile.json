@@ -1,0 +1,43 @@
+{
+ "reference_narrator": {
+  "about": "10th Akiel Runes Short, 'She Took In An Abandoned Boy...' (Dec 2026), voice separated with Demucs, measured with Praat/Parselmouth (youtube-voice-designer)",
+  "gender": "male",
+  "f0_medyan_hz": 115.2,
+  "f0_p5_hz": 84.3,
+  "f0_p95_hz": 179.0,
+  "f0_std_st": 3.88,
+  "f0_aralik_st": 13.0,
+  "hece_sn": 4.58,
+  "artikulasyon_hizi": 4.69,
+  "fonasyon_orani": 0.98,
+  "duraklama_dk": 0.0,
+  "cumle_sonu_dusus_st": -0.48,
+  "yukselen_bitis_orani": 0.3,
+  "yogunluk_std_db": 6.0,
+  "wpm": 260,
+  "style": "continuous narration, no pauses over 0.28 s, hanging sentence ends, lively intonation (std 3.9 st)"
+ },
+ "target": {
+  "f0_medyan_hz": 205,
+  "f0_std_st": 3.75,
+  "f0_aralik_st": 13.0,
+  "hece_sn": 4.4,
+  "fonasyon_orani": 0.97,
+  "cumle_sonu_dusus_st": -0.13,
+  "yogunluk_std_db": 6.1,
+  "note": "female bright version: same relative movement (std, range, rate, continuity, dynamics), pitch lifted to about 205 Hz"
+ },
+ "chosen": {
+  "how": "OmniVoice clone of ref.wav (a Kokoro af_jessica reading, silences tightened), speed ~1.1, silences collapsed to 0.09 s",
+  "f0_medyan_hz": 196,
+  "f0_std_st": 3.38,
+  "f0_aralik_st": 11.2,
+  "hece_sn": 4.55,
+  "fonasyon_orani": 0.9,
+  "cumle_sonu_dusus_st": -2.41,
+  "yogunluk_std_db": 6.4,
+  "wpm": 286
+ },
+ "gaps_known": "sentence-final fall is -2.4 st (reference -0.5: it hangs); intonation range 11 st (reference 13); no TTS tried reaches the reference's std 3.9 except af_kore at 147 Hz",
+ "candidates_tried": "10 Kokoro af_* voices at speed 1.3/1.4, OmniVoice voice-design (female, young adult/teenager, moderate/high pitch, american accent) at 1.25/1.4, OmniVoice clone of af_jessica at 1.1/1.25/1.4; best Kokoro alone: af_jessica 1.3 (f0 207, std 3.09, syl 4.18)"
+}

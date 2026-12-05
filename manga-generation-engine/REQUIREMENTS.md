@@ -45,12 +45,20 @@ Environment variables the skill reads: `LEMO_LIB`, `KOKORO_DIR`, `TTSPY`, `MFLUX
 - **Own pages (Route B):** poppler (`brew install poppler`, gives `pdfimages`) and python with Pillow and numpy (the library venv has both). Only for pages you hold the rights to.
 - **Reference channel study:** `mlx-whisper` (`mlx-community/whisper-large-v3-mlx`) or faster-whisper, run locally on files you supply. Nothing is downloaded from video sites by the skill.
 
+## Optional, for voice cloning and for matching a reference narrator
+
+- **OmniVoice** (`k2-fsa/OmniVoice`, Apache-2.0) in its own python with torch: `export OMNI_PY=<python>` and `OMNI_DIR=<weights folder>`. `narrate_omni.py` clones a saved kit from `voices/<name>/` (reference clip plus exact text).
+- **Voice and sound measurement (third-party, MIT, reviewed before use):** [youtube-voice-designer](https://github.com/enescor4-code/youtube-voice-designer) (Praat/Parselmouth measurements, Demucs separation) and [earshot](https://github.com/Leonxlnx/earshot) (timeline, loudness, listening models of about 1.1 GB). Installed in their own folder and venv (`$VOICE_LAB`), never in the skills folder. Nothing is uploaded: the Gemini listening step is not used.
+- **Camera measurement:** `opencv-python-headless` for `scripts/zoomscan.py`.
+
 ## Voices used
 
-Two so far, both Kokoro:
+Three so far:
 
 - `am_michael`, speed 1.2: the careful default (about 185 wpm, 0.3 s between sentences).
 - `af_heart`, speed about 1.3: the snappy option the owner chose in Nov 2026 (about 220 wpm, 0.12-0.25 s between sentences). Speed does not scale wpm evenly, so tune it until the length fits.
+
+- `female-bright` (OmniVoice clone of a Kokoro `af_jessica` reference clip, in `skill/manga-recap-short/voices/female-bright`): bright female narrator measured against a reference Short's delivery, about 240 wpm with silences collapsed.
 
 To try another Kokoro voice, set `voice_cfg.voice` in a project's `config.json`, narrate, listen, and keep it only if the pace and length land where you want them. The skill plays samples of a few voices first and lets the user choose by ear.
 

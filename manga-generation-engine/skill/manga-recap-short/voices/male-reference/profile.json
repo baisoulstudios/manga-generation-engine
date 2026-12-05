@@ -1,0 +1,13 @@
+{
+ "about": "Target = the reference narrator itself (mean of 4 Akiel Runes Shorts, Dec 2026): a male voice for male samples",
+ "target": {
+  "f0_medyan_hz": 118,
+  "f0_std_st": 3.74,
+  "f0_aralik_st": 12.8,
+  "hece_sn": 4.41,
+  "fonasyon_orani": 0.97,
+  "cumle_sonu_dusus_st": -0.13,
+  "yogunluk_std_db": 6.1,
+  "note": "male reference, median of 13 videos"
+ }
+}
