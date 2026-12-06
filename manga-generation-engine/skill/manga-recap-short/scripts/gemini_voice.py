@@ -1,7 +1,7 @@
 """Narration from Gemini TTS (Google AI Studio): the only voice route. No local TTS.
 usage
   gemini_voice.py chunks <project dir> [--max-words 100]    print the script in blocks of whole lines (about 4 lines each) to paste into AI Studio, one run per block
-  gemini_voice.py finish <project dir> <block1.wav> <block2.wav> ... [--wpm 250]
+  gemini_voice.py finish <project dir> <block1.wav> <block2.wav> ... [--wpm N]  (default: voice_cfg.target_wpm from config.json, else 250)
         joins the downloaded blocks in order, collapses silences over 0.10 s to 0.05 s, speeds the result with atempo to the target wpm,
         writes narration.wav (24 kHz mono) and word times (words.json, lines.json) with local Whisper (align_whisper.py; python from $WHISPER_PY, else $OMNIPY).
 Voice settings come from voices/selected/voice.json (voice Kira, hype style). Setup of the browser side: reference/gemini-voice.md."""
@@ -27,6 +27,8 @@ if cmd == 'chunks':
 import numpy as np, soundfile as sf
 from tighten import tighten
 rest = list(a[2:]); wpm = 250.0
+_cj = os.path.join(a[1].rstrip('/'), 'config.json')
+if os.path.exists(_cj): wpm = float((json.load(open(_cj)).get('voice_cfg') or {}).get('target_wpm', wpm))
 if '--wpm' in rest: k = rest.index('--wpm'); wpm = float(rest[k + 1]); del rest[k:k + 2]
 files = [x for x in rest if not x.startswith('--')]
 if not files: sys.exit('give the downloaded wav files in order')
