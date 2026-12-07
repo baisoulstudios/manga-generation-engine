@@ -13,7 +13,8 @@ export async function start({ mode, imgOf, endLines, end = { title1: 'THE END', 
   const NOEND = end === false;   // config end_card: false = no end card and no title at the end, just the last panel and a short tail
   const beats = BE.beats, DUR = BE.dur + (NOEND ? .8 : 2.2); window.DUR = DUR;
   // camera preset from config.json (copied into beats.json by make_beats.py): 'push' = every shot is a push-in, measured on a reference Short: total zoom per shot 1.55-2.2x (median 1.86), 60% of it in the first half (ease-out), no punch or shake
-  const CAM = BE.camera && BE.camera.preset === 'push' ? BE.camera : null;
+  // HARD RULE: the reference push camera is the default even when config.json has no camera block; only camera.preset 'legacy' (render.sh --allow-off-style) turns it off
+  const CAM = BE.camera && BE.camera.preset === 'legacy' ? null : Object.assign({ preset: 'push', zoom: [1.9, 2.1], ease: 'ref' }, BE.camera || {});
   const IM = {}; await Promise.all(beats.map(async b => { const k = imgOf(b); if (k && !(k in IM)) IM[k] = await loadImg(base + k); }));
   const END = BE.dur;   // narration end; the end card shows from the last beat's start
 

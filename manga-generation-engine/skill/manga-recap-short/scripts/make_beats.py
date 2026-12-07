@@ -27,6 +27,7 @@ for k, s in enumerate(spec):
                   'scene': s['scene'], 'focus': s.get('focus'), 'zoom': s.get('zoom'), 'reset': s.get('reset'), 'bf2': s.get('f2'), 'sfx': s.get('sfx') if PRESENT != 'plain' else None, 'hud': s.get('hud') if PRESENT == 'cards' else None})
 for k, b in enumerate(beats): b['t1'] = beats[k + 1]['t0'] if k + 1 < len(beats) else DUR + 2.0
 cam = json.load(open(D + 'config.json')).get('camera') if os.path.exists(D + 'config.json') else None   # {'preset': 'push', 'zoom': [1.55, 2.2], 'ease': 1.32} or absent
+cam = dict({'preset': 'push', 'zoom': [1.9, 2.1], 'ease': 'ref'}, **(cam or {}))   # HARD RULE: reference push camera unless config says preset legacy
 json.dump({'beats': beats, 'dur': DUR, 'camera': cam}, open(D + 'beats.json', 'w'), indent=0)
 ds = [b['t1'] - b['t0'] for b in beats[:-1]]
 print(len(beats), 'beats, avg %.2f s, longest %.2f s, presentation %s (%d sound words, %d cards) -> beats.json' % (sum(ds) / len(ds), max(ds), PRESENT, sum(1 for b in beats if b['sfx']), sum(1 for b in beats if b['hud'])))

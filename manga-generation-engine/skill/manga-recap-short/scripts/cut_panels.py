@@ -120,7 +120,7 @@ def cmd_compose(a):
     Image.MAX_IMAGE_PIXELS = None
     W, P = a.workdir, a.project.rstrip('/')
     cj = os.path.join(P, 'config.json'); conf = json.load(open(cj)) if os.path.exists(cj) else {}
-    cz = (conf.get('camera') or {}).get('zoom') or [1.2, 1.9]; cc = conf.get('compose') or {}
+    cz = (conf.get('camera') or {}).get('zoom') or [1.9, 2.1]; cc = conf.get('compose') or {}
     if a.zmin is None: a.zmin = cc.get('zmin', cz[0])
     if a.zmax is None: a.zmax = cc.get('zmax', cz[1])
     if a.bg is None: a.bg = cc.get('bg', 'white')
@@ -215,7 +215,7 @@ def main():
     e = sp.add_parser('extract'); e.add_argument('src'); e.add_argument('workdir'); e.set_defaults(fn=cmd_extract)
     d = sp.add_parser('detect'); d.add_argument('workdir'); d.set_defaults(fn=cmd_detect)
     c = sp.add_parser('compose'); c.add_argument('workdir'); c.add_argument('project'); c.add_argument('--plan', required=True)
-    c.add_argument('--style', default='panels'); c.add_argument('--size', default='1080x1920'); c.add_argument('--no-spec', action='store_true'); c.add_argument('--zmax', type=float, default=None, help='largest push-in zoom of a shot (default: camera zoom max from config.json, else 1.9)'); c.add_argument('--bg', choices=['white', 'blur'], default=None, help='behind the panel: plain white (default, like the PDF) or a blurred dark copy'); c.add_argument('--zmin', type=float, default=None, help='smallest zoom of any shot, every shot moves (default: camera zoom min from config.json, else 1.2)'); c.add_argument('--strict', action='store_true', help='refuse shots without a subject box'); c.set_defaults(fn=cmd_compose)
+    c.add_argument('--style', default='panels'); c.add_argument('--size', default='1080x1920'); c.add_argument('--no-spec', action='store_true'); c.add_argument('--zmax', type=float, default=None, help='largest push-in zoom of a shot (default: camera zoom max from config.json, else 2.1)'); c.add_argument('--bg', choices=['white', 'blur'], default=None, help='behind the panel: plain white (default, like the PDF) or a blurred dark copy'); c.add_argument('--zmin', type=float, default=None, help='smallest zoom of any shot, every shot moves (default: camera zoom min from config.json, else 1.9)'); c.add_argument('--strict', action='store_true', help='refuse shots without a subject box'); c.set_defaults(fn=cmd_compose)
     v = sp.add_parser('preview'); v.add_argument('project'); v.set_defaults(fn=cmd_preview)
     a = ap.parse_args(); a.fn(a)
 

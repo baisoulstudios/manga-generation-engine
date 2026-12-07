@@ -1,6 +1,6 @@
 {
  "name": "reference-push",
- "about": "Measured on 13 Akiel Runes Shorts plus a frame-by-frame camera study of 'She Took In An Abandoned Boy' (Dec 2026): own-page panels on plain white, a fast eased push-in with tracking on every shot, 60 fps, 3-word captions mid-frame, continuous 270 wpm Kira narration, no sound words or cards.",
+ "about": "Measured on 13 Akiel Runes Shorts plus a frame-by-frame camera study of 'She Took In An Abandoned Boy' (Dec 2026): own-page panels on plain white, a fast eased push-in with tracking on every shot, 60 fps, 3-word captions mid-frame, continuous 250 wpm Kira narration, no sound words or cards.",
  "config": {
   "presentation": "plain",
   "camera": {
@@ -16,7 +16,7 @@
    "kit": "selected",
    "voice": "Kira",
    "style": "High-energy hype announcer. Loud, excited and punchy, big rises in pitch, emphasis on every key word, racing pace, grinning delivery, almost no pauses.",
-   "target_wpm": 270,
+   "target_wpm": 250,
    "tighten": [
     0.1,
     0.05
@@ -56,7 +56,9 @@
    "repeated_frames": "0%",
    "ours_before": "zoom 1.25x median, drift 0.08, constant speed, 30 fps: read as still photos",
    "ours_now": "zoom 1.79x, drift 0.159, zoom rate 0.48, speed 1.56x -> 0.63x, 60 fps"
-  }
+  },
+  "approved_output": "regress-ch2-TEST-refcamera-60fps-kira-270wpm.mp4 (zoom 1.79x measured, drift 0.159, rate 0.48, 60 fps). Default speed is 250 wpm; raise voice_cfg.target_wpm (or finish_voice --wpm N) for a faster read."
  },
- "planning": "about 4.8 words per shot at 245-250 wpm (a shot every 1.2 s, 50-56 shots per minute of video); give each panel one or two shots with different focus points; no more than 2 shots per panel"
+ "planning": "about 4.8 words per shot at 245-250 wpm (a shot every 1.2 s, 50-56 shots per minute of video); give each panel one or two shots with different focus points; no more than 2 shots per panel",
+ "hard_rule": "House style, locked by scripts/stylecheck.py (render.sh refuses to render when broken): push camera with ease ref (zoom 1.9-2.1 per shot, drift to the subject), 60 fps, plain white page, every shot a subject box, Kira hype voice at 250 wpm or faster. Approved output: regress-ch2-TEST-refcamera-60fps."
 }
